@@ -9,8 +9,6 @@ related_publications: false
 
 <!-- TODO: one or two sentences on the goal and the setup (robot, policy, what counts as success). -->
 
-## Updates
-
 <!-- Newest first. Copy the block below for each new entry:
 
 #### Month D, YYYY
