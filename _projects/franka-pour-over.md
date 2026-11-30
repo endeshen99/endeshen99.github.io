@@ -26,7 +26,7 @@ To add a video:
 
 #### November 29, 2026
 
-Project started. I teleoperated the arm through the full pour-over, end to end, with an Oculus Quest, so the hardware is capable of this challenging task.
+Project started. I teleoperated the arm through the full pour-over, end to end, with an Oculus Quest, so the hardware is capable of this challenging task. The full teleoperation code is in [franka-stack](https://github.com/endeshen99/franka-stack).
 
 <div class="row">
   <div class="col-sm mt-3 mt-md-0">
