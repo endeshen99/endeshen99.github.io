@@ -30,14 +30,8 @@ latest_posts:
   <a href="https://scholar.google.com/citations?user=5Hi8OdsAAAAJ">Google Scholar</a>
 </p>
 
-I'm an independent researcher in San Francisco studying what happens to robot foundation models when they learn after deployment: **which behaviors survive further training, which are lost, and what that means for safety.**
+I'm an independent researcher in San Francisco studying RL and post-training of robotic foundational models.
 
 Before robotics, I worked on zero-knowledge proofs for machine learning, as a cryptographer at Modulus Labs on the Remainder proving system and then at Tools for Humanity. I also founded Tegore (YC X25), a voice-based math tutor for K-12 students.
 
 I did my B.S. and M.S. in Computer Science at Stanford, where I worked on text generation with [Tianyi Zhang](https://tiiiger.github.io/) in [Tatsu Hashimoto](https://thashim.github.io/)'s group.
-
-#### on my mind
-
-- How can a robot policy learn new tasks while keeping its existing skills near perfect?
-- How do we build safety into robot policies as a first-class mechanism, one that stays installed through every later update?
-- What role should simulation play in training and evaluating robots?

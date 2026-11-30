@@ -265,6 +265,12 @@ body footer.sticky-bottom {
   margin-top: 2.5rem;
 }
 
+// The first heading after the bio ("news") already sits below the profile
+// photo, which ends lower than the bio text, so it needs less air.
+.post.about article > .clearfix + h2 {
+  margin-top: 1rem;
+}
+
 // Sticky footer: with footer_fixed off, the gem leaves the footer in normal
 // flow, so on a short page it floats mid-screen. Make the body a column flex
 // container and let the main container grow, so the footer sits at the bottom
