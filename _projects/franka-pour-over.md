@@ -47,3 +47,8 @@ Implemented the teleoperation code on top of franky / libfranka. I teleoperated 
   {% include figure.liquid loading="eager" path="assets/img/projects/franka_pour_over_teleop.jpg" class="img-fluid rounded z-depth-1" zoomable=true alt="A white Franka robot arm mounted on a wooden table, reaching over a black mat that holds a pour-over dripper with a paper filter, a mug, a coffee scoop, and a black gooseneck kettle, with a can of ground coffee beside it." %}
   <div class="caption">The workspace</div>
 </div>
+
+<div style="max-width: 520px; margin: 1rem auto;">
+  {% include figure.liquid loading="lazy" path="assets/img/projects/franka_pour_over_pouring.jpg" class="img-fluid rounded z-depth-1" zoomable=true alt="The Franka arm holding a black gooseneck kettle and pouring a thin stream of water into a dark mug on a black mat, next to a white pour-over dripper, a paper filter, and a bowl of ground coffee with a scoop." %}
+  <div class="caption">Franka pouring water out of the kettle</div>
+</div>
