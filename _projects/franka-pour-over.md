@@ -41,7 +41,7 @@ Baselines to measure on each subtask, with no fine-tuning:
 
 #### November 29, 2026
 
-Project started. I teleoperated the arm through the full pour-over, end to end, with an Oculus Quest, so the hardware is capable of this challenging task. The full teleoperation code is in [franka-stack](https://github.com/endeshen99/franka-stack).
+Implemented the teleoperation code on top of franky / libfranka. I teleoperated the arm through the full pour-over, end to end, with an Oculus Quest, so the hardware is capable of this challenging task. The full teleoperation code is in [franka-stack](https://github.com/endeshen99/franka-stack).
 
 <div style="max-width: 520px; margin: 1rem auto;">
   {% include figure.liquid loading="eager" path="assets/img/projects/franka_pour_over_teleop.jpg" class="img-fluid rounded z-depth-1" zoomable=true alt="A white Franka robot arm mounted on a wooden table, reaching over a black mat that holds a pour-over dripper with a paper filter, a mug, a coffee scoop, and a black gooseneck kettle, with a can of ground coffee beside it." %}
