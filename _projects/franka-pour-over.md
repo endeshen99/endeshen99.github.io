@@ -24,6 +24,16 @@ To add a video:
 
 <div class="project-log" markdown="1">
 
+#### December 1, 2026
+
+I ran the simple pick-and-place task, picking up the orange cube and placing it on the black tape, and benchmarked it with different LLM endpoints, with and without the pointing tool.
+
+| Policy      | Bare                            | With pointing                 |
+| ----------- | ------------------------------- | ----------------------------- |
+| Fable 5.2   | 1/1, 30 calls, 9 min            | not run yet                   |
+| GPT-6 Astra | 0/2, one partial                | 1/1, 23 calls, 2 min          |
+| Gemini ER 2 | 0/1, declared done empty-handed | errored, finger onto the cube |
+
 #### November 30, 2026
 
 ##### The plan
