@@ -271,6 +271,27 @@ body footer.sticky-bottom {
   margin-top: 1rem;
 }
 
+// Project log pages (e.g. the Franka pour-over page): each entry starts with a
+// date heading. Give it room below, before the entry's first subtitle, and
+// room above so entries read as separate blocks.
+.project-log h4 {
+  margin-top: 2.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.project-log h4:first-child {
+  margin-top: 0;
+}
+
+// Subtitles inside an entry: room above, except the one right under the date.
+.project-log h5 {
+  margin-top: 2rem;
+}
+
+.project-log h4 + h5 {
+  margin-top: 0;
+}
+
 // Sticky footer: with footer_fixed off, the gem leaves the footer in normal
 // flow, so on a short page it floats mid-screen. Make the body a column flex
 // container and let the main container grow, so the footer sits at the bottom
