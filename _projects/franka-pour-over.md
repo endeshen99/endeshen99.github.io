@@ -24,7 +24,67 @@ To add a video:
 
 <div class="project-log" markdown="1">
 
+#### December 2, 2026
+
+##### Diagnosing the embodiment flaw
+
+The DROID dataset uses a different kind of gripper, the Robotiq 2F-85. At Mission Robotics, we only have the stock Franka gripper. This might explain the poor performance of the VLAs out of the box. Moreover, the current wrist camera cannot see the gripper, which might be really bad for fine manipulation!
+
+<div style="max-width: 720px; margin: 1rem auto;">
+  {% include figure.liquid loading="eager" path="assets/img/projects/wrist_camera_view.png" sizes="720px" class="img-fluid rounded z-depth-1" zoomable=true alt="Three moments from one rollout, at 19.1, 23.9 and 28.6 seconds. The top row is the shoulder camera, showing the arm reaching down to the table. The bottom row is the wrist camera at the same moments, showing mostly the table surface, with the gripper out of view." %}
+  <div class="caption">The wrist camera cannot see the gripper when it's closed, let alone the cube that it grabs.</div>
+</div>
+
+##### Designing the new wrist camera mount
+
+I used the current 3D-printed parts to design a new wrist mount, suited to the stock Franka gripper and the ZED Mini stereo camera.
+
+In the spirit of narrowing the embodiment gap, I chose to abandon the Intel RealSense D405 wrist camera and upgrade to the ZED Mini, which the [DROID spec](https://droid-dataset.github.io/droid/hardware-setup/shopping-list.html) uses.
+
+<div style="display: flex; align-items: flex-start; gap: 0.75rem; overflow-x: auto; scroll-snap-type: x proximity; padding: 0.5rem 0.25rem; margin-top: 1rem;">
+  <div style="flex: 0 0 284px; scroll-snap-align: start;">
+    {% include figure.liquid loading="lazy" path="assets/img/projects/wrist_mount_sources.jpg" sizes="284px" class="img-fluid rounded z-depth-1" zoomable=true alt="A ZED Mini stereo camera in a black 3D-printed bracket, a small camera in a yellow 3D-printed mount, and a digital caliper on a wooden table." %}
+    <div class="caption">The sources that inspired the design</div>
+  </div>
+  <div style="flex: 0 0 284px; scroll-snap-align: start;">
+    {% include figure.liquid loading="lazy" path="assets/img/projects/wrist_mount_iteration_1.png" sizes="284px" class="img-fluid rounded z-depth-1" zoomable=true alt="A 3D rendering of the first wrist camera mount design: an angled camera tray attached to a block that clamps onto the gripper." %}
+    <div class="caption">Iteration #1 (<a href="{{ '/assets/stl/wrist_mount_iteration_1.stl' | relative_url }}">STL</a>)</div>
+  </div>
+  <div style="flex: 0 0 284px; scroll-snap-align: start;">
+    {% include figure.liquid loading="lazy" path="assets/img/projects/wrist_mount_iteration_2.png" sizes="284px" class="img-fluid rounded z-depth-1" zoomable=true alt="A 3D rendering of the second wrist camera mount design, similar to the first with the camera tray shifted." %}
+    <div class="caption">Iteration #2 (<a href="{{ '/assets/stl/wrist_mount_iteration_2.stl' | relative_url }}">STL</a>)</div>
+  </div>
+</div>
+
+##### Before and after
+
+<div style="display: flex; align-items: flex-start; gap: 0.75rem; overflow-x: auto; scroll-snap-type: x proximity; padding: 0.5rem 0.25rem; margin-top: 1rem;">
+  <div style="flex: 0 0 308px; scroll-snap-align: start;">
+    {% include figure.liquid loading="lazy" path="assets/img/projects/wrist_mount_before.jpg" sizes="308px" class="img-fluid rounded z-depth-1" zoomable=true alt="The old wrist camera: a small camera in a yellow 3D-printed mount on the side of the Franka hand, set back from the gripper fingers." %}
+    <div class="caption">Before</div>
+  </div>
+  <div style="flex: 0 0 548px; scroll-snap-align: start;">
+    {% include figure.liquid loading="lazy" path="assets/img/projects/wrist_mount_after.jpg" sizes="548px" class="img-fluid rounded z-depth-1" zoomable=true alt="The new wrist camera: a ZED Mini stereo camera in a black 3D-printed mount under the Franka hand, angled toward the gripper fingers." %}
+    <div class="caption">After</div>
+  </div>
+</div>
+
 #### December 1, 2026
+
+##### π0.5 and GR00T N1.7 benchmark
+
+Perhaps not surprisingly, the VLAs don't work well out of the box.
+
+<div style="max-width: 520px; margin: 1rem auto;">
+  <figure>
+    <img src="{{ '/assets/gif/franka_cube_policy_attempt.gif' | relative_url }}" class="img-fluid rounded z-depth-1" width="520" height="292" loading="lazy" alt="Animation of the Franka gripper starting with a finger beside the orange cube, then lifting away without the cube.">
+  </figure>
+  <div class="caption">GR00T's movements when prompted to pick up the cube</div>
+</div>
+
+Varying the setup didn't help here. I tried two different viewpoints, as in the DROID dataset, and inverting the video stream from the wrist camera. Both policies struggled to find the cube, and instead flailed around and grasped air.
+
+##### LLM benchmark
 
 I ran the simple pick-and-place task, picking up the orange cube and placing it on the black tape, and benchmarked it with different LLM endpoints, with and without the pointing tool.
 
@@ -93,8 +153,8 @@ I implemented the teleoperation code on top of franky / libfranka. I teleoperate
   </div>
   <div style="flex: 0 0 280px; scroll-snap-align: start;">
     {% include figure.liquid loading="lazy" path="assets/img/projects/franka_pour_over_first_cup.jpg" sizes="280px" class="img-fluid rounded z-depth-1" zoomable=true alt="A mug of brewed coffee on a black mat beside a dripper holding a used paper filter and wet grounds, a bowl of ground coffee with a scoop, the black gooseneck kettle, and coffee grounds spilled across the mat." %}
-    <div class="caption">The first cup of pour-over made by the Franka. It tastes watery and ground coffee is spilled, but not bad for a first cup!</div>
   </div>
 </div>
+<div class="caption">The first cup of pour-over made by the Franka. It tastes watery and ground coffee is spilled, but not bad for a first cup!</div>
 
 </div>
