@@ -143,18 +143,19 @@ I set up a server and client that let LLMs control the Franka arm, and built a p
 I implemented the teleoperation code on top of franky / libfranka. I teleoperated the arm through the full pour-over, end to end, with an Oculus Quest, so the hardware is capable of this challenging task. The full teleoperation code is in [franka-stack](https://github.com/endeshen99/franka-stack).
 
 <div style="display: flex; align-items: flex-start; gap: 0.75rem; overflow-x: auto; scroll-snap-type: x proximity; padding: 0.5rem 0.25rem; margin-top: 1rem;">
-  <div style="flex: 0 0 280px; scroll-snap-align: start;">
-    {% include figure.liquid loading="lazy" path="assets/img/projects/franka_pour_over_teleop.jpg" sizes="280px" class="img-fluid rounded z-depth-1" zoomable=true alt="A white Franka robot arm mounted on a wooden table, reaching over a black mat that holds a pour-over dripper with a paper filter, a mug, a coffee scoop, and a black gooseneck kettle, with a can of ground coffee beside it." %}
+  <div style="flex: 0 0 min(428px, 85%); scroll-snap-align: start;">
+    {% include figure.liquid loading="lazy" path="assets/img/projects/franka_pour_over_teleop.jpg" sizes="428px" class="img-fluid rounded z-depth-1" zoomable=true alt="A white Franka robot arm mounted on a wooden table, reaching over a black mat that holds a pour-over dripper with a paper filter, a mug, a coffee scoop, and a black gooseneck kettle, with a can of ground coffee beside it." %}
     <div class="caption">The workspace</div>
   </div>
-  <div style="flex: 0 0 280px; scroll-snap-align: start;">
-    {% include figure.liquid loading="lazy" path="assets/img/projects/franka_pour_over_pouring.jpg" sizes="280px" class="img-fluid rounded z-depth-1" zoomable=true alt="The Franka arm holding a black gooseneck kettle and pouring a thin stream of water into a dark mug on a black mat, next to a white pour-over dripper, a paper filter, and a bowl of ground coffee with a scoop." %}
+  <div style="flex: 0 0 min(428px, 85%); scroll-snap-align: start;">
+    {% include figure.liquid loading="lazy" path="assets/img/projects/franka_pour_over_pouring.jpg" sizes="428px" class="img-fluid rounded z-depth-1" zoomable=true alt="The Franka arm holding a black gooseneck kettle and pouring a thin stream of water into a dark mug on a black mat, next to a white pour-over dripper, a paper filter, and a bowl of ground coffee with a scoop." %}
     <div class="caption">Franka pouring water out of the kettle</div>
   </div>
-  <div style="flex: 0 0 280px; scroll-snap-align: start;">
-    {% include figure.liquid loading="lazy" path="assets/img/projects/franka_pour_over_first_cup.jpg" sizes="280px" class="img-fluid rounded z-depth-1" zoomable=true alt="A mug of brewed coffee on a black mat beside a dripper holding a used paper filter and wet grounds, a bowl of ground coffee with a scoop, the black gooseneck kettle, and coffee grounds spilled across the mat." %}
-  </div>
 </div>
-<div class="caption">The first cup of pour-over made by the Franka. It tastes watery and ground coffee is spilled, but not bad for a first cup!</div>
+
+<div style="max-width: 520px; margin: 1rem auto;">
+  {% include figure.liquid loading="lazy" path="assets/img/projects/franka_pour_over_first_cup.jpg" sizes="520px" class="img-fluid rounded z-depth-1" zoomable=true alt="A mug of brewed coffee on a black mat beside a dripper holding a used paper filter and wet grounds, a bowl of ground coffee with a scoop, the black gooseneck kettle, and coffee grounds spilled across the mat." %}
+  <div class="caption">The first cup of pour-over made by the Franka. It tastes watery and ground coffee is spilled, but not bad for a first cup!</div>
+</div>
 
 </div>
