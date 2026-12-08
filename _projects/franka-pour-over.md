@@ -24,6 +24,35 @@ To add a video:
 
 <div class="project-log" markdown="1">
 
+#### December 3, 2026
+
+All runs below were trained on the 13 teleoperated demos only, before any human correction data was collected. Although this is far fewer than the recommended number of episodes, I wanted to test the fine-tuning pipeline end to end.
+
+##### Fine-tuning of π0.5
+
+| Run      | What it tested                                                   | Data                   | Steps | Replay error (deg)  | Result                                                 |
+| -------- | ---------------------------------------------------------------- | ---------------------- | ----- | ------------------- | ------------------------------------------------------ |
+| baseline | Stock openpi LoRA recipe                                         | cube_v1, 15 Hz         | 3000  | 1.03 (1.17 at 2000) | Weak fit; arm drifted up and away                      |
+| D        | Freeze order: encoder frozen, LLM LoRA, action expert full       | cube_v1                | 2000  | 1.40                | Worse than baseline                                    |
+| B        | 5 Hz actions                                                     | cube_v1 at 5 Hz        | 2000  | 1.42                | No help                                                |
+| C        | Absolute joint targets (own stats)                               | cube_v1 absolute       | 2000  | 1.32                | No help                                                |
+| E        | 5 Hz + absolute targets                                          | cube_v1 5 Hz absolute  | 2000  | 1.75                | Worst π0.5 run                                         |
+| F        | Baseline at 2x learning rate (2.5e-5)                            | cube_v1                | 2000  | 0.94                | Best; on the arm it reached and hovered, never closed  |
+| G        | F + encoder and action expert unfrozen                           | cube_v1                | 2000  | 0.94                | Same as F                                              |
+| H        | Phase windows with subtask prompts                               | cube_v1 windows        | 2000  | 1.26                | Hurt the whole-task fit                                |
+
+Reference points: predicting no motion scores 1.25, and zero-shot π0.5-DROID scores 17.97.
+
+In the end, the policy learned to descend instead of flailing around like the DROID baseline. However, it has yet to learn to grab precisely and complete the full task end to end.
+
+##### Fine-tuning of GR00T
+
+| Run | What it tested                  | Data          | Steps | Replay error (MAE) | Result               |
+| --- | ------------------------------- | ------------- | ----- | ------------------ | -------------------- |
+| A1  | GR00T N1.5, projector + head    | cube_v1 GR00T | 2000  | 0.0018             | Not tested yet |
+| A2  | GR00T at 5 Hz                   | 5 Hz GR00T    | 2000  | 0.0155             | Worse than A1        |
+| A3  | GR00T with LLM tuned            | cube_v1       | 0     | Out of memory on 40 GB | Dropped          |
+
 #### December 2, 2026
 
 ##### Diagnosing the embodiment flaw
