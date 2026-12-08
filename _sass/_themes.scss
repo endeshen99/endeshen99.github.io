@@ -292,6 +292,22 @@ body footer.sticky-bottom {
   margin-top: 0;
 }
 
+// Group labels inside a section (e.g. the reading list): small caps-style
+// label, quieter than the paper titles beneath it.
+.project-log h6 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--global-text-color-light);
+}
+
+.project-log h5 + h6 {
+  margin-top: 0.5rem;
+}
+
 // Sticky footer: with footer_fixed off, the gem leaves the footer in normal
 // flow, so on a short page it floats mid-screen. Make the body a column flex
 // container and let the main container grow, so the footer sits at the bottom

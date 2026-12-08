@@ -24,6 +24,30 @@ To add a video:
 
 <div class="project-log" markdown="1">
 
+#### December 7, 2026
+
+##### Reading the literature
+
+I started the Franka project a little over a week ago to gain experience with real robots and to find my next research direction. Today I took a break from the arm to read some recent papers that I find exciting. I am also working with [Barry Yao](https://barry-menglong-yao.github.io/), whom I met at CoRL in Austin this year, to shape our next project, and the papers below are the ones I think will be most useful for it.
+
+###### Simulation and world models
+
+**[Sim-and-Real Co-Training: A Simple Recipe for Vision-Based Robotic Manipulation](https://arxiv.org/abs/2503.24361).** This paper shows that co-training with simulation can lift real-world performance, using both task-specific and task-agnostic simulation demonstrations. The experiments mostly train from scratch, so how much this applies to robot foundation models remains to be investigated. The taxonomy of the different aspects of simulation will be really helpful here: coverage, dynamics and physics, perception and rendering, actuation and inference, and so on.
+
+**[PhysTwin: Physics-Informed Reconstruction and Simulation of Deformable Objects from Videos](https://arxiv.org/abs/2503.17973).** This paper tackles one of the hard cases for simulation, deformable objects: it builds a simulated twin of objects such as ropes and cloth from a few videos, combining a spring-mass physics model with Gaussian splatting for rendering.
+
+**[Ctrl-World: A Controllable Generative World Model for Robot Manipulation](https://arxiv.org/abs/2510.10125).** This paper shows how a world model can be leveraged for both evaluating and training robot policies.
+
+**[RPG: Reconstruct, Practice, Go Real](https://arxiv.org/abs/2610.02204).** With an agent in the loop writing skills in simulation, the skills transfer to real-world tasks.
+
+###### Agents in the loop
+
+**[Cléo: From Robot-Use To Robot-Dev Agents](https://cleo.blog).** Similar to RPG, but the trajectories are further distilled into lower-latency robot policies, which gives fast, forceful, reactive and precise control.
+
+**[Agentic Data Curation: Coding Agents Can Train Policies to Privileged-Code Success Rates](https://arxiv.org/abs/2612.06252).** Agents can help curate data and lift downstream performance. The experiments were mostly in simulation, with thin evidence on real robots.
+
+**[Harness VLA: Steering Frozen VLAs into Reliable Manipulation Primitives via Memory-Guided Agents](https://arxiv.org/abs/2607.08448).** The more progressive angle, coming from LLMs and tool use: the VLA is limited to lower-level actions and motions, and a higher-level VLM calls it when it deems that necessary, which also makes retries more robust.
+
 #### December 6, 2026
 
 ##### Re-training with the correct action statistics
