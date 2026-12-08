@@ -24,6 +24,26 @@ To add a video:
 
 <div class="project-log" markdown="1">
 
+#### December 4, 2026
+
+##### Collecting correction data
+
+Our best run, F, reaches the cube but hovers 25 cm above it and never closes the gripper. With 13 demos from one cube position, the policy knows the nominal path but not how to recover once it is off it, so I let the policy drive, take over when it fails, and train on the human segments, DAgger-style.
+
+**Takeover mode.** Squeezing the Quest grip hands the arm from the policy to me, in the same teleoperation as the demos, and releasing it hands control back. Every frame is stamped with who was in control, so only the human segments become training episodes. The design borrows from RaC, Sirius and HIL-SERL.
+
+**Correction round 1.** 13 episodes in about 30 minutes with F driving, and 11 of the 13 cubes were placed with help. The policy did the coarse reach and the carry; I did the last 10 cm, the grasp, and the release at the tape. That gave 37 human segments (205 s of human control), merged with the 13 demos into a new dataset, cube_v2.
+
+**Run W.** Warm-starting F on cube_v2 for 1,000 steps kept the demo fit intact (0.96 vs 0.93 degrees) and cut the error on the corrected states from 0.88 to 0.54 degrees. But direction agreement on those frames did not improve (0.19 against F's 0.25). On the arm it placed 0 of 3, with a chattering gripper.
+
+| Policy                                    | Demo frames        | Correction segments |
+| ----------------------------------------- | ------------------ | ------------------- |
+| No motion                                 | 1.25               | 0.46                |
+| F                                         | 0.93 / 0.74 / 1.9x | 0.88 / 0.25 / 2.2x  |
+| W (F warm-started on cube_v2, 1,000 steps) | 0.96 / 0.74 / 1.9x | <span style="background: rgba(255, 213, 79, 0.45); padding: 0.15em 0.4em; border-radius: 4px; font-weight: 500;">0.54 / 0.19 / 1.5x</span> |
+
+Each cell is the 8-step displacement error in degrees / direction cosine / predicted-over-recorded magnitude, from open-loop replay.
+
 #### December 3, 2026
 
 All runs below were trained on the 13 teleoperated demos only, before any human correction data was collected. Although this is far fewer than the recommended number of episodes, I wanted to test the fine-tuning pipeline end to end.
