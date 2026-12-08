@@ -24,6 +24,26 @@ To add a video:
 
 <div class="project-log" markdown="1">
 
+#### December 5, 2026
+
+##### Re-training with the correct action statistics
+
+**The finding.** Every fine-tune so far normalized its actions with the statistics shipped with π0.5-DROID. DROID's actions are commanded joint velocities in rad/s, with a 99th percentile of 0.45 to 0.80 per joint. Ours are joint deltas over a 200 ms step, with a 99th percentile of 0.07 to 0.14, and the correction frames, which are slow human motions, 0.01 to 0.07. So our training targets sat in the inner tenth of the normalized range, and the corrections in the inner few percent.
+
+**The reruns.** Four runs, all 2,000 steps at batch 32, with F's recipe unless stated. The replay metric is as before, on demo frames and on four correction segments: displacement error in degrees / direction cosine / magnitude ratio.
+
+| Run           | Change                                   | Data                | Demo frames        | Correction frames  |
+| ------------- | ---------------------------------------- | ------------------- | ------------------ | ------------------ |
+| No motion     | Predicting no motion at all              |                     | 1.25               | 0.46               |
+| F (reference) | DROID stats                              | Demos               | 0.93 / 0.74 / 1.9x | 0.88 / 0.25 / 2.2x |
+| W (reference) | DROID stats, warm start                  | Demos + corrections | 0.96 / 0.74 / 1.9x | 0.54 / 0.19 / 1.5x |
+| 1             | Own stats                                | Demos               | 0.56 / 0.78 / 1.3x | 0.98 / 0.25 / 5.0x |
+| 2             | Own stats                                | Demos + corrections | 0.81 / 0.72 / 1.1x | 0.31 / 0.46 / 1.0x |
+| 3             | Own stats, action expert trained in full | Demos + corrections | 0.70 / 0.76 / 1.5x | 0.25 / 0.56 / 1.4x |
+| 4             | Run 3 at half the learning rate          | Demos + corrections | 0.94 / 0.68 / 1.4x | 0.40 / 0.38 / 1.9x |
+
+Run 1 is the best fit to the demos and run 3 the best overall. I evaluated run 3 on the arm: compared with the previous runs, it approached the cube much more closely, and in some cases attempted a grasp and missed.
+
 #### December 4, 2026
 
 ##### Collecting correction data
@@ -40,9 +60,18 @@ Our best run, F, reaches the cube but hovers 25 cm above it and never closes the
 | ----------------------------------------- | ------------------ | ------------------- |
 | No motion                                 | 1.25               | 0.46                |
 | F                                         | 0.93 / 0.74 / 1.9x | 0.88 / 0.25 / 2.2x  |
-| W (F warm-started on cube_v2, 1,000 steps) | 0.96 / 0.74 / 1.9x | <span style="background: rgba(255, 213, 79, 0.45); padding: 0.15em 0.4em; border-radius: 4px; font-weight: 500;">0.54 / 0.19 / 1.5x</span> |
+| W (F warm-started on cube_v2, 1,000 steps) | 0.96 / 0.74 / 1.9x | 0.54 / 0.19 / 1.5x |
 
 Each cell is the 8-step displacement error in degrees / direction cosine / predicted-over-recorded magnitude, from open-loop replay.
+
+##### Building the digital cousin
+
+To generate corrections without me at the arm, I rebuilt the station in MuJoCo: the FR3, the table plane from the real calibration with its 1.6 degree tilt, both cameras at their calibrated poses, and the cube and tape at the demo positions.
+
+<div style="max-width: 720px; margin: 1rem auto;">
+  {% include figure.liquid loading="lazy" path="assets/img/projects/real_vs_sim.jpg" sizes="720px" class="img-fluid rounded z-depth-1" zoomable=true alt="A two-by-two grid. Top row: the real shoulder and wrist camera views of the wooden table with the orange cube and the tape mark. Bottom row: the same two views rendered in MuJoCo, with the cube and tape in matching positions on a plainer table against a dark background." %}
+  <div class="caption">The real station and its MuJoCo cousin from the policy's two cameras at the start of an episode. Geometry matches to the millimetre; texture, lighting and background do not.</div>
+</div>
 
 #### December 3, 2026
 
