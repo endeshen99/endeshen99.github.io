@@ -24,7 +24,7 @@ To add a video:
 
 <div class="project-log" markdown="1">
 
-#### December 5, 2026
+#### December 6, 2026
 
 ##### Re-training with the correct action statistics
 
